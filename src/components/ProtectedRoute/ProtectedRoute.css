@@ -1,0 +1,35 @@
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+  gap: 20px;
+}
+
+.loading-container p {
+  color: white;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.protected-message {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+  text-align: center;
+  color: white;
+  padding: 20px;
+}
+
+.protected-message h2 {
+  margin-bottom: 15px;
+  font-size: 2rem;
+}
+
+.protected-message p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
