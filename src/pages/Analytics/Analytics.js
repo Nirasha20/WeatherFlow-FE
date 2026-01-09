@@ -25,10 +25,16 @@ const Analytics = () => {
     setLoading(true);
     try {
       const response = await weatherAPI.getAllCitiesWeather();
-      setCitiesData(response.data);
-      toast.success(`Loaded weather data for ${response.data.totalCities} cities`);
+      if (response.data && response.data.totalCities > 0) {
+        setCitiesData(response.data);
+        toast.success(`Loaded weather data for ${response.data.totalCities} cities`);
+      } else {
+        toast.error('No weather data available. Please check your API key and try again.');
+        setCitiesData(null);
+      }
     } catch (error) {
       toast.error(error.message || 'Failed to fetch cities weather data');
+      setCitiesData(null);
     } finally {
       setLoading(false);
     }
@@ -113,21 +119,21 @@ const Analytics = () => {
         )}
 
         {/* Summary Cards */}
-        {citiesData && !loading && (
+        {citiesData && citiesData.summary && !loading && (
           <div className="summary-cards">
             <Card hover className="summary-card-wrapper">
               <div className="summary-icon">🏆</div>
               <div className="summary-content">
                 <h3>Most Comfortable</h3>
-                <p className="summary-city">{citiesData.summary.mostComfortable.city}</p>
-                <span className="summary-score">{citiesData.summary.mostComfortable.comfortIndex.score}/100</span>
+                <p className="summary-city">{citiesData.summary.mostComfortable?.city || 'N/A'}</p>
+                <span className="summary-score">{citiesData.summary.mostComfortable?.comfortIndex?.score || 0}/100</span>
               </div>
             </Card>
             <Card hover className="summary-card-wrapper">
               <div className="summary-icon">📊</div>
               <div className="summary-content">
                 <h3>Average Score</h3>
-                <p className="summary-value">{citiesData.summary.averageComfortScore}</p>
+                <p className="summary-value">{citiesData.summary.averageComfortScore || 0}</p>
                 <span className="summary-label">Across all cities</span>
               </div>
             </Card>
@@ -135,8 +141,8 @@ const Analytics = () => {
               <div className="summary-icon">🌡️</div>
               <div className="summary-content">
                 <h3>Least Comfortable</h3>
-                <p className="summary-city">{citiesData.summary.leastComfortable.city}</p>
-                <span className="summary-score">{citiesData.summary.leastComfortable.comfortIndex.score}/100</span>
+                <p className="summary-city">{citiesData.summary.leastComfortable?.city || 'N/A'}</p>
+                <span className="summary-score">{citiesData.summary.leastComfortable?.comfortIndex?.score || 0}/100</span>
               </div>
             </Card>
           </div>
