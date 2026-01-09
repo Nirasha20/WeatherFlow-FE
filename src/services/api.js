@@ -84,6 +84,24 @@ export const weatherAPI = {
     const response = await api.post('/weather/compare', { cities });
     return response.data;
   },
+
+  // Get all cities weather with comfort index rankings
+  getAllCitiesWeather: async () => {
+    const response = await api.get('/weather/all-cities');
+    return response.data;
+  },
+
+  // Get cache debug info
+  getCacheDebug: async () => {
+    const response = await api.get('/weather/cache/debug');
+    return response.data;
+  },
+
+  // Flush cache
+  flushCache: async () => {
+    const response = await api.post('/weather/cache/flush');
+    return response.data;
+  },
 };
 
 // Analytics API endpoints
