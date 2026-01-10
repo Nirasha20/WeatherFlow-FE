@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import { useAuth0 } from '@auth0/auth0-react';
 import { toast } from 'react-toastify';
-import { weatherAPI } from '../../services/api';
+import createApiClient from '../../utils/apiClient';
 import Button from '../../components/Button/Button';
 import LoadingSpinner from '../../components/LoadingSpinner/LoadingSpinner';
 import SearchInput from '../../components/SearchInput/SearchInput';
@@ -10,6 +11,7 @@ import CityCard from '../../components/CityCard/CityCard';
 import './Analytics.css';
 
 const Analytics = () => {
+  const { getAccessTokenSilently } = useAuth0();
   const [citiesData, setCitiesData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
@@ -24,7 +26,8 @@ const Analytics = () => {
   const fetchAllCitiesWeather = async () => {
     setLoading(true);
     try {
-      const response = await weatherAPI.getAllCitiesWeather();
+      const api = createApiClient(getAccessTokenSilently);
+      const response = await api.get('/weather/all-cities');
       if (response.data && response.data.totalCities > 0) {
         setCitiesData(response.data);
         toast.success(`Loaded weather data for ${response.data.totalCities} cities`);
@@ -42,7 +45,8 @@ const Analytics = () => {
 
   const fetchCacheInfo = async () => {
     try {
-      const response = await weatherAPI.getCacheDebug();
+      const api = createApiClient(getAccessTokenSilently);
+      const response = await api.get('/weather/cache/debug');
       setCacheInfo(response.data);
     } catch (error) {
       console.error('Failed to fetch cache info:', error);
@@ -56,7 +60,8 @@ const Analytics = () => {
 
   const handleClearCache = async () => {
     try {
-      await weatherAPI.flushCache();
+      const api = createApiClient(getAccessTokenSilently);
+      await api.post('/weather/cache/flush');
       toast.success('Cache cleared successfully');
       await handleRefresh();
     } catch (error) {
