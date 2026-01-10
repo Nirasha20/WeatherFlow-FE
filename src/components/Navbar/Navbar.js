@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth0 } from '@auth0/auth0-react';
-import { FiMenu, FiX, FiUser, FiLogOut, FiLogIn } from 'react-icons/fi';
+import { FiMenu, FiX, FiUser, FiLogOut, FiLogIn, FiMoon, FiSun } from 'react-icons/fi';
 import { WiDaySunny } from 'react-icons/wi';
+import { useTheme } from '../../contexts/ThemeContext';
 import './Navbar.css';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const { loginWithRedirect, logout, isAuthenticated, user, isLoading } = useAuth0();
+  const { isDarkMode, toggleTheme } = useTheme();
   const location = useLocation();
 
   const toggleMenu = () => setIsOpen(!isOpen);
@@ -52,6 +54,17 @@ const Navbar = () => {
             <Link to="/compare" className={`nav-link ${isActive('/compare')}`} onClick={closeMenu}>
               Compare
             </Link>
+          </li>
+
+          <li className="nav-item">
+            <button
+              onClick={toggleTheme}
+              className="theme-toggle-btn"
+              aria-label="Toggle theme"
+              title={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+            >
+              {isDarkMode ? <FiSun /> : <FiMoon />}
+            </button>
           </li>
 
           {!isLoading && (

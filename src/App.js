@@ -4,6 +4,7 @@ import { Auth0Provider } from '@auth0/auth0-react';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
+import { ThemeProvider } from './contexts/ThemeContext';
 import Navbar from './components/Navbar/Navbar';
 import Home from './pages/Home/Home';
 import Dashboard from './pages/Dashboard/Dashboard';
@@ -22,12 +23,13 @@ function App() {
         audience: process.env.REACT_APP_AUTH0_AUDIENCE,
       }}
     >
-      <Router>
-        <div className="App">
-          <Navbar />
-          <main className="main-content">
-            <Routes>
-              <Route path="/" element={<Home />} />
+      <ThemeProvider>
+        <Router>
+          <div className="App">
+            <Navbar />
+            <main className="main-content">
+              <Routes>
+                <Route path="/" element={<Home />} />
               <Route 
                 path="/dashboard" 
                 element={
@@ -57,10 +59,11 @@ function App() {
           pauseOnFocusLoss
           draggable
           pauseOnHover
-          theme="light"
+          theme="auto"
         />
       </div>
     </Router>
+      </ThemeProvider>
     </Auth0Provider>
   );
 }
